@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:16
+
+    environment:
+      POSTGRES_DB: hotel_booking_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+
+    ports:
+      - "8049:8080"
+
+    depends_on:
+      - postgres
+
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: hotel_booking_db
+      DB_USER: postgres
+      DB_PASS: 123
